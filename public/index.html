@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriShare — Empowering Farmers | 15km GPS Equipment Sharing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=3" />
+</head>
+<body>
+  <header class="navbar" id="top">
+    <div class="container nav-row">
+      <a href="#top" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="12" fill="#103724"/>
+            <path d="M20 7C15.5 11.5 13.5 16.5 13.5 21.5C13.5 25.5 16.4 28.8 20 30C23.6 28.8 26.5 25.5 26.5 21.5C26.5 16.5 24.5 11.5 20 7Z" fill="#F5C451" fill-opacity="0.22" stroke="#F5C451" stroke-width="1.8"/>
+            <path d="M20 11V31M20 18L15.5 14.5M20 22.5L24.5 19M20 26L16 23" stroke="#F5C451" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="30" cy="29" r="5" fill="#C84B31" stroke="#FAF5EB" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>AgriShare</strong>
+          <small>Rural Machinery Collective</small>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#radar">15km Radar</a>
+        <a href="#fleet">Nearby Fleet</a>
+        <a href="#list">List Machine</a>
+        <a href="#bookings">My Bookings</a>
+      </nav>
+      <div id="authSlot">
+        <button class="btn btn-gold btn-sm" onclick="openModal('authModal')">Sign In / Join</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-scene" aria-hidden="true">
+      <svg viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b281a"/>
+            <stop offset="52%" stop-color="#174c31"/>
+            <stop offset="100%" stop-color="#3c6e35"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="78%" cy="32%" r="36%">
+            <stop offset="0%" stop-color="#ffe58f" stop-opacity="0.95"/>
+            <stop offset="30%" stop-color="#f5b83d" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#f5b83d" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hillFar" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#15442b"/>
+            <stop offset="100%" stop-color="#27633b"/>
+          </linearGradient>
+          <linearGradient id="hillMid" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1c5636"/>
+            <stop offset="100%" stop-color="#4e7d2e"/>
+          </linearGradient>
+          <linearGradient id="fieldGold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#a87619"/>
+            <stop offset="55%" stop-color="#d69c29"/>
+            <stop offset="100%" stop-color="#b87e1b"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="440" fill="url(#skyGrad)"/>
+        <rect width="1440" height="440" fill="url(#sunGlow)"/>
+        <circle cx="1125" cy="140" r="56" fill="#ffd970" opacity="0.92" class="sun-pulse"/>
+        <circle cx="1125" cy="140" r="82" fill="#ffd970" opacity="0.18" class="sun-pulse"/>
+        <path d="M0,295 Q280,210 560,265 T1120,245 T1440,275 L1440,440 L0,440 Z" fill="url(#hillFar)"/>
+        <path d="M0,330 Q360,265 740,315 T1440,295 L1440,440 L0,440 Z" fill="url(#hillMid)"/>
+        <path d="M0,355 Q420,312 880,348 T1440,330" stroke="#7fb347" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+        <path d="M0,375 Q440,338 920,370 T1440,354" stroke="#f5c451" stroke-opacity="0.32" stroke-width="2" fill="none"/>
+        <g class="tractor-drive">
+          <g transform="translate(0, 266)">
+            <circle cx="98" cy="-16" r="5" fill="#fff" opacity="0.28" class="smoke-1"/>
+            <circle cx="90" cy="-28" r="7" fill="#fff" opacity="0.16" class="smoke-2"/>
+            <rect x="95" y="-6" width="5" height="24" rx="2" fill="#232c26"/>
+            <rect x="52" y="14" width="56" height="24" rx="5" fill="#c84b31"/>
+            <rect x="60" y="18" width="38" height="6" rx="2" fill="#f5c451"/>
+            <path d="M22,-4 L62,-4 L66,18 L18,18 Z" fill="#103724" stroke="#f5c451" stroke-width="2"/>
+            <rect x="28" y="0" width="28" height="14" rx="2" fill="#ffe7a3" opacity="0.55"/>
+            <g transform="translate(36, 42)">
+              <circle r="21" fill="#18231c" stroke="#0b120e" stroke-width="4" class="wheel-spin"/>
+              <circle r="10" fill="#f5c451"/>
+              <circle r="4" fill="#c84b31"/>
+            </g>
+            <g transform="translate(98, 49)">
+              <circle r="13" fill="#18231c" stroke="#0b120e" stroke-width="3" class="wheel-spin"/>
+              <circle r="6" fill="#f5c451"/>
+            </g>
+            <polygon points="108,24 195,8 195,46" fill="#ffe58f" opacity="0.22"/>
+          </g>
+        </g>
+        <path d="M0,382 Q320,348 720,378 T1440,362 L1440,440 L0,440 Z" fill="url(#fieldGold)"/>
+        <g class="wheat-sway" stroke="#ffe184" stroke-width="2.2" fill="#f5c451">
+          <path d="M1210,435 Q1218,380 1232,340" fill="none"/><ellipse cx="1232" cy="340" rx="5" ry="12" transform="rotate(14 1232 340)"/>
+          <path d="M1248,435 Q1254,376 1266,332" fill="none"/><ellipse cx="1266" cy="332" rx="5" ry="13" transform="rotate(10 1266 332)"/>
+          <path d="M1286,435 Q1292,382 1304,344" fill="none"/><ellipse cx="1304" cy="344" rx="5" ry="11" transform="rotate(16 1304 344)"/>
+          <path d="M1326,435 Q1330,378 1344,335" fill="none"/><ellipse cx="1344" cy="335" rx="5" ry="13" transform="rotate(12 1344 335)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-badges">
+        <span class="pill-gold">🌾 Direct P2P Agrarian Network</span>
+        <span class="pill-glass" id="heroRadiusBadge">📡 15 km GPS Geofence Live</span>
+      </div>
+      <h1>Empowering Farmers.<br/><span class="gold-grad">Share Tractors & Crops Machinery.</span></h1>
+      <p class="hero-lead">
+        Locate verified tractors, combine harvesters, rotavators & tillers within a <strong>15 km village radius</strong>.
+        Every listing enforces <strong>age-based fair rent limits</strong> (e.g. 10-year tractor: <strong>₹500–₹2,000/day</strong>) and <strong>resale-value damage protection</strong>.
+      </p>
+      <div class="hero-console">
+        <button class="btn btn-gold btn-lg" id="heroDetectGpsBtn">📡 Scan My 15 km Live GPS</button>
+        <a href="#fleet" class="btn btn-cream btn-lg">Explore Nearby Fleet ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="heroMachineCount">5</strong><span>Verified Machines</span></div>
+        <div class="hero-stat"><strong id="heroInRangeCount">4</strong><span>Ready Inside 15 km</span></div>
+        <div class="hero-stat"><strong>0%</strong><span>Broker Commission</span></div>
+        <div class="hero-stat"><strong>100%</strong><span>Resale Damage Pact</span></div>
+      </div>
+    </div>
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path d="M0,36 C320,82 620,0 960,42 C1180,68 1340,26 1440,34 L1440,70 L0,70 Z" fill="#FAF5EB"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="protocol-bar">
+    <div class="container protocol-grid">
+      <div class="proto-card"><span class="proto-num">01</span><div><h4>15 km GPS Scan</h4><p>Haversine radar finds closest idle tractors & harvesters.</p></div></div>
+      <div class="proto-card"><span class="proto-num">02</span><div><h4>Age-Capped Rent</h4><p>No middleman overcharging — fair daily caps enforced.</p></div></div>
+      <div class="proto-card"><span class="proto-num">03</span><div><h4>Resale Damage Pact</h4><p>Consumer signs damage coverage at verified resale value.</p></div></div>
+      <div class="proto-card"><span class="proto-num">04</span><div><h4>Direct Owner Call</h4><p>Instant village location, horsepower & phone below every card.</p></div></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="radar" class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">LIVE GEOSPATIAL TELEMETRY</span>
+          <h2>15 km Interactive Farm GPS Radar</h2>
+          <p>Hover over any glowing radar blip to inspect specs, or click a blip to reserve it instantly.</p>
+        </div>
+      </div>
+      <div class="radar-layout">
+        <div class="radar-stage">
+          <div class="radar-hud">
+            <span class="hud-pill">🛰️ HAVERSINE GPS LOCK</span>
+            <span class="hud-pill" id="radarRangeHud">RANGE: 15.0 KM</span>
+          </div>
+          <canvas id="radarCanvas" width="540" height="420"></canvas>
+          <div id="radarTooltip" class="radar-tooltip hidden"></div>
+          <div class="radar-legend">
+            <span><i class="dot dot-farm"></i> Your Farm</span>
+            <span><i class="dot dot-in"></i> Inside Radius (Bookable)</span>
+            <span><i class="dot dot-out"></i> Outside Radius</span>
+          </div>
+        </div>
+        <aside class="card radar-panel">
+          <h3>Farm Location & Radius</h3>
+          <p class="sub">Use live GPS or adjust coordinates & radius to test the 15 km geofence.</p>
+          <button class="btn btn-primary btn-block" id="liveGpsBtn2">📡 Use My Live Device GPS</button>
+          <div class="row-2" style="margin-top:0.85rem;">
+            <label>Farm Latitude <input id="latInput" type="number" step="0.0001" value="30.9010" /></label>
+            <label>Farm Longitude <input id="lngInput" type="number" step="0.0001" value="75.8573" /></label>
+          </div>
+          <button class="btn btn-outline btn-block" id="applyGpsBtn" style="margin-top:0.5rem;">📍 Pin Coordinates</button>
+          <div class="radius-box">
+            <div class="radius-head"><span>GPS Search Radius</span><strong id="radiusLabel">15 km</strong></div>
+            <input id="radiusSlider" type="range" min="5" max="25" value="15" />
+            <div class="radius-ticks"><span>5 km</span><span class="hl">15 km Default</span><span>25 km</span></div>
+          </div>
+          <div class="prox-tiles">
+            <div class="prox-tile in"><strong id="insideCountNum">0</strong><span>Inside Radius</span></div>
+            <div class="prox-tile out"><strong id="outsideCountNum">0</strong><span>Outside Radius</span></div>
+          </div>
+          <p class="stat-note" id="gpsSummary">Scanning 15 km radius...</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="fleet" class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">VERIFIED VILLAGE FLEET</span>
+          <h2>Nearby Agricultural Machinery</h2>
+          <p>Complete specifications, horsepower, GPS location, resale damage value, and owner contact number shown below every machine.</p>
+        </div>
+        <label class="toggle-pill"><input type="checkbox" id="showOutsideChk" /> Show machines beyond radius</label>
+      </div>
+      <div class="card filter-strip">
+        <div class="search-wrap">
+          <span>🔍</span>
+          <input id="searchInput" type="text" placeholder="Search Mahindra, John Deere, Harvester, Village..." />
+        </div>
+        <div class="cat-chips" id="categoryPills">
+          <button class="chip active" data-cat="all">🌾 All Fleet</button>
+          <button class="chip" data-cat="tractor">🚜 Tractors</button>
+          <button class="chip" data-cat="harvester">🌾 Harvesters</button>
+          <button class="chip" data-cat="rotavator">⚙️ Rotavators</button>
+          <button class="chip" data-cat="power_tiller">🌱 Power Tillers</button>
+          <button class="chip" data-cat="sprayer">💧 Sprayers</button>
+        </div>
+      </div>
+      <div id="equipmentGrid" class="eq-grid"></div>
+    </section>
+
+    <section id="list" class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">MONETIZE IDLE MACHINERY</span>
+          <h2>List Your Farm Equipment</h2>
+          <p>Turn idle shedding time into income. Fair age-based daily rent limits (e.g., 10-year functional tractor: ₹500–₹2,000/day) are enforced automatically.</p>
+        </div>
+      </div>
+      <form id="addEqForm" class="card form-studio">
+        <div class="form-grid">
+          <label>Equipment Name & Model * <input id="fName" required placeholder="e.g., Swaraj 744 FE Heritage Tractor" /></label>
+          <label>Category *
+            <select id="fCategory">
+              <option value="tractor">🚜 Tractor</option>
+              <option value="harvester">🌾 Combine Harvester</option>
+              <option value="rotavator">⚙️ Rotavator</option>
+              <option value="power_tiller">🌱 Power Tiller</option>
+              <option value="sprayer">💧 Crop Sprayer</option>
+            </select>
+          </label>
+          <label>Horsepower (HP) * <input id="fHp" type="number" value="45" min="5" max="250" required /></label>
+          <label>Equipment Age (Years) * <input id="fAge" type="number" value="10" min="0" max="35" required /></label>
+          <label>Working Condition *
+            <select id="fCondition">
+              <option value="Fully Functional">Fully Functional</option>
+              <option value="Excellent">Excellent</option>
+              <option value="Good">Good</option>
+              <option value="Fair / Minor Wear">Fair / Minor Wear</option>
+            </select>
+          </label>
+          <label>Fuel / Drive Tier * <input id="fFuel" value="Diesel • 4.2 L/hr (Eco)" required /></label>
+        </div>
+        <div class="fair-gauge-card" id="capBanner">
+          <div class="gauge-top">
+            <strong id="capText">✓ Approved Fair Rate Cap: ₹500 – ₹2,000 / day</strong>
+            <span class="gauge-pill">Server-Enforced</span>
+          </div>
+          <div class="gauge-track"><div class="gauge-dot" id="gaugeMarker" style="left:50%"></div></div>
+          <div class="gauge-scale"><span id="gaugeMin">₹500 Min</span><span>Fair Zone</span><span id="gaugeMax">₹2,000 Max</span></div>
+        </div>
+        <div class="form-grid">
+          <label>Your Daily Rent (₹/day) * <input id="fRate" type="number" value="1250" required /></label>
+          <label>
+            Assessed Resale Value (₹) *
+            <div class="inline-field">
+              <input id="fResale" type="number" value="320000" step="5000" required />
+              <button type="button" class="btn btn-outline btn-xs" id="autoResaleBtn">Auto</button>
+            </div>
+          </label>
+          <label>Owner Contact Number * <input id="fContact" required placeholder="+91 98XXX XXXXX" /></label>
+          <label>Village / Farm Location * <input id="fLocation" value="Village Gill, Ludhiana, Punjab" required /></label>
+          <label>GPS Latitude * <input id="fLat" type="number" step="0.0001" value="30.9120" required /></label>
+          <label>GPS Longitude * <input id="fLng" type="number" step="0.0001" value="75.8690" required /></label>
+          <label class="full">Condition Notes & Attachments <input id="fDesc" placeholder="Hydraulics, rear tires, PTO compatibility..." /></label>
+        </div>
+        <div class="form-submit-row">
+          <span class="sub">🛡️ Every renter must sign a Damage Pact covering your machine's resale value.</span>
+          <button type="submit" class="btn btn-primary btn-lg">🚜 Verify Fair Rate & Publish Listing</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="bookings" class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">FIELD OPERATIONS LEDGER</span>
+          <h2>My Bookings & Signed Resale Damage Pacts</h2>
+          <p>All reservations and digitally signed equipment damage agreements saved in your database.</p>
+        </div>
+      </div>
+      <div id="bookingsList" class="card">Sign in to view your active reservations and signed pacts.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <strong class="footer-brand">🌾 AgriShare — Empowering Farmers</strong>
+        <p>Department of Electronics & Communication Engineering • Decentralized P2P Agricultural Machinery Platform</p>
+      </div>
+      <div class="footer-tags">
+        <span>📡 15 km Haversine GPS</span>
+        <span>⚖️ Fair Age Rate Caps</span>
+        <span>🛡️ Resale Value Pact</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('authModal')">✕</button>
+      <div class="modal-tabs">
+        <button class="mtab active" id="tabLogin" type="button">Sign In</button>
+        <button class="mtab" id="tabRegister" type="button">Join Collective</button>
+      </div>
+      <form id="loginForm">
+        <h3>Welcome Back, Farmer</h3>
+        <p class="sub">Sign in to reserve machinery, list idle tractors, or view bookings.</p>
+        <label>Mobile Number <input id="lPhone" required placeholder="9815422190" /></label>
+        <label>Password <input id="lPass" type="password" required placeholder="farmer123" /></label>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:0.5rem;">Sign In</button>
+        <div class="demo-box">
+          <span>Quick college demo login:</span>
+          <button class="btn btn-gold btn-block" type="button" id="demoLoginBtn">⚡ 1-Click Demo (Gurpreet Singh — 9815422190)</button>
+        </div>
+      </form>
+      <form id="registerForm" class="hidden">
+        <h3>Create Farmer Account</h3>
+        <p class="sub">Stored permanently in your SQLite database.</p>
+        <label>Full Name * <input id="rName" required placeholder="e.g., Rajesh Patel" /></label>
+        <label>Mobile Number * <input id="rPhone" required placeholder="10-digit number" /></label>
+        <label>Village / District * <input id="rVillage" required placeholder="Village Gill, Ludhiana" /></label>
+        <label>Password * <input id="rPass" type="password" required minlength="4" /></label>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:0.6rem;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="bookModal" class="modal hidden">
+    <div class="modal-box modal-lg">
+      <button class="close-btn" onclick="closeModal('bookModal')">✕</button>
+      <span class="kicker">3-TAP INSTANT RESERVATION</span>
+      <h3 id="bTitle" style="margin:0.2rem 0 0.25rem;">Reserve Equipment</h3>
+      <p id="bMeta" class="sub"></p>
+      <form id="bookForm">
+        <input type="hidden" id="bEqId" />
+        <div class="row-2">
+          <label>Start Date <input id="bDate" type="date" required /></label>
+          <label>Number of Days <input id="bDays" type="number" min="1" max="30" value="1" required /></label>
+        </div>
+        <div class="cost-summary">
+          <span>Total Direct Farmer Rent (0% Broker Markup)</span>
+          <strong id="bTotalPreview">₹0</strong>
+        </div>
+        <div class="pact-box">
+          <div class="pact-title">
+            <span>🛡️ BINDING DAMAGE & RESALE VALUE PACT</span>
+            <strong id="bResaleText">₹0</strong>
+          </div>
+          <p>I confirm that any mechanical, engine, hydraulic, or physical damage caused during my rental period shall be compensated by me up to the machine's verified resale value shown above.</p>
+          <label class="chk"><input type="checkbox" id="bAccept" required /> <span>I accept full resale-value damage compensation responsibility.</span></label>
+          <label style="margin-top:0.65rem;">Digital Signature (Type your full name) * <input id="bSig" required placeholder="Your full name" /></label>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">✓ Sign Pact & Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack"></div>
+  <script src="/app.js?v=3"></script>
+</body>
+</html>

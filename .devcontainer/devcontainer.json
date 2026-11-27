@@ -1,0 +1,13 @@
+{
+  "name": "AgriShare Full-Stack (Node 22 + SQLite + MongoDB)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "AgriShare Website", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["qwtel.sqlite-viewer", "mongodb.mongodb-vscode"]
+    }
+  }
+}
